@@ -390,4 +390,5 @@ footer{font-size:14px;color:var(--muted);border-top:1px solid rgba(212,183,126,.
 </body>
 </html>
 </body></html>
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
+document.addEventListener("visibilitychange",function(){if(document.hidden)return;fetch("./",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=t.match(/id="edition-date">([^<]+)</),e=document.getElementById("edition-date");if(m&&e&&m[1].trim()!==e.textContent.trim())location.reload()}).catch(function(){})});</script>
